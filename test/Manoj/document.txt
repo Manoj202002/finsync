@@ -1,0 +1,16 @@
+E-Wallets:
+ 
+blade Path : public_html/finsync/application/views/financials/ewallet.php
+controller: public_html/finsync/application/controllers/Financials.php
+ 
+controller name : add_ewallet, ewallet
+ 
+ 
+1)Viewing all E-Wallets for a particular assessee (client)
+ 
+ 
+DB:
+ 
+1)assessee_ewallet_info -> collecting wallet_name | linked_mobile | from date | to date | optional
+2)ewallet_statements -> financial Year | period |
+3)ewallet_documents  -> ewallet_statements-> document path'

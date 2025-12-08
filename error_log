@@ -1,0 +1,45 @@
+[05-Nov-2025 09:37:45 UTC] PHP Warning:  require(/home/huddleblogger/public_html/finsync/../../finsync/public/index.php): Failed to open stream: No such file or directory in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:37:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/huddleblogger/public_html/finsync/../../finsync/public/index.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/huddleblogger/public_html/finsync/index.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:02 UTC] PHP Warning:  require(/home/huddleblogger/public_html/finsync/../../finsync/public/index.php): Failed to open stream: No such file or directory in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:02 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/huddleblogger/public_html/finsync/../../finsync/public/index.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/huddleblogger/public_html/finsync/index.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:36 UTC] PHP Warning:  require(/home/huddleblogger/public_html/finsync/../../finsync/public/index.php): Failed to open stream: No such file or directory in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:36 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/huddleblogger/public_html/finsync/../../finsync/public/index.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/huddleblogger/public_html/finsync/index.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:37 UTC] PHP Warning:  require(/home/huddleblogger/public_html/finsync/../../finsync/public/index.php): Failed to open stream: No such file or directory in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:37 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/huddleblogger/public_html/finsync/../../finsync/public/index.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/huddleblogger/public_html/finsync/index.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:44 UTC] PHP Warning:  require(/home/huddleblogger/public_html/finsync/../../finsync/public/index.php): Failed to open stream: No such file or directory in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:44 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/huddleblogger/public_html/finsync/../../finsync/public/index.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/huddleblogger/public_html/finsync/index.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:45 UTC] PHP Warning:  require(/home/huddleblogger/public_html/finsync/../../finsync/public/index.php): Failed to open stream: No such file or directory in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/huddleblogger/public_html/finsync/../../finsync/public/index.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/huddleblogger/public_html/finsync/index.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:46 UTC] PHP Warning:  require(/home/huddleblogger/public_html/finsync/../../finsync/public/index.php): Failed to open stream: No such file or directory in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:46 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/huddleblogger/public_html/finsync/../../finsync/public/index.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/huddleblogger/public_html/finsync/index.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:49 UTC] PHP Warning:  require(/home/huddleblogger/public_html/finsync/../../finsync/public/index.php): Failed to open stream: No such file or directory in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:49 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/huddleblogger/public_html/finsync/../../finsync/public/index.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/huddleblogger/public_html/finsync/index.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:50 UTC] PHP Warning:  require(/home/huddleblogger/public_html/finsync/../../finsync/public/index.php): Failed to open stream: No such file or directory in /home/huddleblogger/public_html/finsync/index.php on line 3
+[05-Nov-2025 09:38:50 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/huddleblogger/public_html/finsync/../../finsync/public/index.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/huddleblogger/public_html/finsync/index.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/huddleblogger/public_html/finsync/index.php on line 3

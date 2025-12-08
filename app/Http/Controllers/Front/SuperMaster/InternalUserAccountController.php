@@ -1,0 +1,159 @@
+<?php
+
+namespace App\Http\Controllers\Front\SuperMaster;
+
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Request;
+//use App\Http\Controllers\Controller;
+use Illuminate\Routing\Controller as BaseController;
+use Auth;
+use Illuminate\Support\Facades\Input;
+use Illuminate\Support\Facades\Validator;
+use Cookie;
+use Illuminate\Support\Facades\DB;
+use App\Models\User;
+use App\Models\Client\GroupMaster;
+use Carbon\Carbon;
+
+
+class InternalUserAccountController extends BaseController {
+
+    public function __construct() {
+		$this->middleware('auth:web');
+		$this->middleware(function ($request, $next) {
+			$user = Auth::user();
+			if (!$user || $user->uStatus != '1' || $user->role_name != 'admin') {
+				return redirect()->route('dashboard')->with('ERROR', 'You do not have required Privileges.'); 
+			}
+			return $next($request);
+		});		
+    }
+	
+	public function index()   {
+		if (Auth::user()->uStatus != '1' || Auth::user()->role_name != 'admin') {
+			return redirect()->route('dashboard'); /*Need to Redirect to Restricted page*/
+		} else {		
+			$params = array();
+			$params['title'] = "ITAAPP - Internal Users Master";
+			$params['sys_user_accounts_list'] = User::where('role_name', '!=', 'assessee')->orderBy('id', 'desc')->get();
+			$params['assesseegroupRecords'] = GroupMaster::where('is_activated', 1)->get();
+			return view('super_master.internal_user_account.index',$params);
+		}
+	}	
+	
+
+    public function add_sys_user_acc(Request $request)  {
+		if (Auth::user()->uStatus != '1' || Auth::user()->role_name != 'admin') {
+			return redirect()->route('dashboard'); /*Need to Redirect to Restricted page*/
+		} else {	
+			// CI-style request fetching
+			$name 			= $request->input('name');
+			$email          = $request->input('email');
+			$password       = $request->input('password');
+			$user_role		= $request->input('role_name');
+
+
+			// ---- checkgroupemail (CI equivalent) ----
+			$emailExists = DB::table('users')->where('email', $email)->exists();
+
+			if ($emailExists) {
+				return redirect()->route('user_account.index')->with('ERROR', 'This email: ' . $email . ' is already exists');
+			}			
+			
+			// Prepare user data
+			$data = [
+				'name'      	 => $name,
+				'email'          => $email,
+				//'role_id'        => 4,
+				'role_name'      => 'admin',
+				'user_role'      => $user_role,
+				'password'       => Hash::make($password)
+			];
+
+			// ---- addnewuser (CI equivalent) ----
+			$inserted = DB::table('users')->insert($data);
+
+			if ($inserted) {
+				return redirect()->route('int_user_account.index')->with('SUCC', 'Account created successfully.');
+			} else {
+				return redirect()->route('int_user_account.index')->with('ERROR', 'Something wrong');
+			}			
+		}
+    }	
+	
+	public function get_user_acc_id ($id) {
+		
+		$user = User::find($id);
+
+		if (!$user) {
+			return response()->json(['success' => false, 'message' => 'User not found'], 404);
+		}
+
+		return response()->json([
+			'success' => true,
+			'data' => [
+				'id'        => $user->id,
+				'name'      => $user->name,
+				'email' 	=> $user->email,
+				'user_role' => $user->user_role,
+				'uStatus' => $user->uStatus
+			]
+		]);
+		
+	}
+	
+	public function edit_sys_user_acc(Request $request)  {
+		
+		if (Auth::user()->uStatus != '1' || Auth::user()->role_name != 'admin') {
+			return redirect()->route('dashboard'); /*Need to Redirect to Restricted page*/
+		}
+
+		// Fetch user by id
+		$user = User::where('id', $request->id)->first();
+
+		if (! $user) {
+			return redirect()->back()->with('ERROR', 'User not found');
+		}	
+		
+		// ---- checkgroupemail (CI equivalent) ----
+		$emailExists = DB::table('users')->where('id', '!=', $request->id)->where('email', $request->email)->exists();
+
+		if ($emailExists) {
+			return redirect()->back()->with('ERROR', 'This email: ' . $request->email . ' is already exists');
+		}		
+		
+		// Update fields
+		$user->email = $request->email;
+		$user->user_role = $request->role_name;
+		$user->uStatus = (int)$request->uStatus;
+
+		// Update password only if provided
+		if ($request->password !== null && $request->password !== '') {
+			$user->password = Hash::make($request->password);
+		}
+
+		// Save changes
+		if ($user->save()) {
+			return redirect()->route('int_user_account.index')->with('SUCC', 'Account updated successfully.');
+		} else {
+			return redirect->route('int_user_account.index')->with('ERROR', 'Something went wrong');
+		}		
+	}
+	
+	public function delete_sys_user_acc($id)	{
+		try {
+			$item = User::find($id);
+
+			if (!$item) {
+				return redirect()->back()->with('ERROR', 'Record not found.');
+			}
+
+			$item->delete();
+
+			return redirect()->back()->with('SUCC', 'User deleted successfully.');
+
+		} catch (\Exception $e) {
+			return redirect()->back()->with('ERROR', 'Error deleting record.');
+		}
+	}	
+}
